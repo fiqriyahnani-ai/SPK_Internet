@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Pemilihan Paket Internet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <p class="eyebrow">SISTEM PENDUKUNG KEPUTUSAN</p>
+            <h1>Pemilihan Paket Internet Terbaik</h1>
+            <p>
+                Sistem pendukung keputusan menggunakan metode
+                Simple Additive Weighting (SAW).
+            </p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="card">
+            <h2>1. Bobot Kriteria</h2>
+            <p class="subtitle">
+                Atur bobot sesuai tingkat kepentingan setiap kriteria.
+                Total bobot harus 100%.
+            </p>
+
+            <div class="grid">
+                <div class="field">
+                    <label>Harga (Cost) %</label>
+                    <input type="number" id="w1" value="35" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Kuota (Benefit) %</label>
+                    <input type="number" id="w2" value="30" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Masa Aktif (Benefit) %</label>
+                    <input type="number" id="w3" value="20" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Jaringan (Benefit) %</label>
+                    <input type="number" id="w4" value="15" min="0">
+                </div>
+            </div>
+
+            <p class="total">
+                Total bobot: <span id="total">100%</span>
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>2. Data Alternatif Paket Internet</h2>
+            <p class="subtitle">
+                Masukkan data paket internet yang akan dibandingkan.
+            </p>
+
+            <div class="notice">
+                Data awal merupakan simulasi. Silakan sesuaikan dengan
+                data paket internet yang digunakan dalam penelitian.
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nama Paket</th>
+                            <th>Harga (Rp)</th>
+                            <th>Kuota (GB)</th>
+                            <th>Masa Aktif (Hari)</th>
+                            <th>Jaringan (1-5)</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+
+            <div class="actions">
+                <button class="btn-secondary" id="add">
+                    + Tambah Paket
+                </button>
+
+                <button class="btn-primary" id="calc">
+                    Hitung Metode SAW
+                </button>
+
+                <button class="btn-secondary" id="reset">
+                    Reset Data
+                </button>
+            </div>
+        </section>
+
+        <section class="card results" id="results">
+            <h2>3. Hasil Perhitungan SAW</h2>
+            <p class="subtitle">
+                Hasil perhitungan dan perangkingan paket internet.
+            </p>
+
+            <div class="summary">
+                <div class="winner">
+                    <small>PAKET TERBAIK</small>
+                    <h3 id="winner">-</h3>
+                    <strong id="score">-</strong>
+                    <p>Nilai akhir SAW</p>
+                </div>
+
+                <div class="stat">
+                    <small>Jumlah Alternatif</small>
+                    <h3 id="count">0</h3>
+                    <small>Metode yang digunakan</small>
+                    <h3>SAW</h3>
+                </div>
+            </div>
+
+            <h3>Hasil Perangkingan</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Peringkat</th>
+                            <th>Nama Paket</th>
+                            <th>Nilai Akhir</th>
+                            <th>Grafik</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ranking"></tbody>
+                </table>
+            </div>
+
+            <h3>Matriks Normalisasi</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Alternatif</th>
+                            <th>C1 Harga</th>
+                            <th>C2 Kuota</th>
+                            <th>C3 Masa Aktif</th>
+                            <th>C4 Jaringan</th>
+                        </tr>
+                    </thead>
+                    <tbody id="normal"></tbody>
+                </table>
+            </div>
+
+            <p id="explain" class="subtitle"></p>
+
+            <button class="btn-secondary" id="csv">
+                Unduh Hasil CSV
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>SPK Pemilihan Paket Internet Terbaik | Metode SAW</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

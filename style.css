@@ -1,0 +1,292 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f1eb;
+    color: #29231f;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 0 18px;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(125deg, #35271f, #76513b);
+    color: white;
+    padding: 40px 0 55px;
+}
+
+.eyebrow {
+    color: #e6d2c0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+header p {
+    line-height: 1.6;
+}
+
+/* MAIN */
+main {
+    margin-top: -20px;
+    padding-bottom: 30px;
+}
+
+/* CARD */
+.card {
+    background: #fffdfa;
+    border: 1px solid #e8ded4;
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px #412c1d12;
+}
+
+.card h2 {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.card h3 {
+    margin: 20px 0 12px;
+}
+
+.subtitle {
+    color: #81766d;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+/* INPUT */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 13px;
+}
+
+.field label {
+    display: block;
+    color: #81766d;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e8ded4;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #76513b;
+}
+
+.total {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #52745c;
+}
+
+/* NOTICE */
+.notice {
+    background: #fbf4e9;
+    border: 1px solid #ead9c2;
+    color: #72563d;
+    padding: 13px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* TABLE */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+}
+
+th, td {
+    padding: 12px 9px;
+    text-align: left;
+    border-bottom: 1px solid #e8ded4;
+    font-size: 13px;
+}
+
+th {
+    background: #faf7f3;
+    color: #81766d;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+td input {
+    min-width: 75px;
+}
+
+/* BUTTON */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+button {
+    border: none;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.btn-primary {
+    background: #76513b;
+    color: white;
+}
+
+.btn-secondary {
+    background: #efe5da;
+    color: #76513b;
+}
+
+.btn-danger {
+    background: #f8e9e5;
+    color: #984b3d;
+}
+
+/* RESULT */
+.results {
+    display: none;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.winner {
+    background: linear-gradient(135deg, #493326, #876044);
+    color: white;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.winner small {
+    color: #ead9ca;
+}
+
+.winner h3 {
+    font-size: 23px;
+    margin: 10px 0;
+}
+
+.winner strong {
+    font-size: 30px;
+}
+
+.winner p {
+    font-size: 12px;
+    color: #ead9ca;
+    margin-top: 5px;
+}
+
+.stat {
+    border: 1px solid #e8ded4;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.stat small {
+    color: #81766d;
+}
+
+.stat h3 {
+    font-size: 23px;
+    margin: 8px 0 17px;
+}
+
+.rank {
+    color: #76513b;
+    font-weight: bold;
+}
+
+.bar {
+    width: 100%;
+    height: 7px;
+    background: #eee5dc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #9a7256;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    color: #81766d;
+    padding: 20px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 420px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 16px;
+    }
+}
